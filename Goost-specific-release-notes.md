@@ -6,6 +6,8 @@ sudo setenforce 0
 
 # If building on laptop, make sure to disable sleep/suspend/hibernation for long-running builds.
 sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+# Change those back once the builds are done.
+sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target
 ```
 
 May consider a new builder https://github.com/godotengine/godot-build-scripts/pull/31, but not recommended due to Python issues with long-running scripts.
