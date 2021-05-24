@@ -1,11 +1,27 @@
 The following are some important (internal) release notes used to build customized Godot builds with [Goost](https://github.com/goostengine/goost) extension.
 
-## build.sh
+**Current workstation**: Fedora 34.
+
+## Before `build.sh`
+
+1. Clone Goost under `custom_modules` directory, or update with `git pull` etc.
+2. Run `git clean -fdx`, in case you have already built the extension before.
+3. Make temporary local commit, such as: "Bump version to 1.0-stable".
+   - Update `goost_version.py`.
+   - Update `CHANGELOG.md` when necessary.
+4. Checkout Godot version `cd git`, `git checkout <version-stable>`.
+   - **Note**: The script in Goost does not validate which Godot version is built (was broken/not intuitive, so removed).
+5. Open `godot-build-scripts` in dedicated terminal and proceed to `build.sh` instructions below.
+
+## `build.sh`
 
 Disable security-enhanced Linux features, otherwise may crash podman:
 ```sh
 sudo setenforce 0
 ```
+
+Running `getenforce` should print `Permissive`.
+
 If building on laptop, make sure to disable sleep/suspend/hibernation for long-running builds, change those back once the builds are done:
 ```sh
 sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
@@ -19,10 +35,15 @@ sudo bash -c 'echo ":windowsPE:M::PE::/usr/bin/wine:" > /proc/sys/fs/binfmt_misc
 sudo systemctl start systemd-binfmt
 ```
 
+Finally, run:
+
+```sh
+./build.sh -v <godot_version>
+```
 
 May consider a new builder https://github.com/godotengine/godot-build-scripts/pull/31, but not recommended due to Python issues with long-running scripts.
 
-## build_release.sh
+## `build_release.sh`
 
 The version should look like this:
 
