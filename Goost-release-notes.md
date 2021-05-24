@@ -51,6 +51,6 @@ The version should look like this:
 ./build-release.sh -v 3.3-stable.goost_v1.0-stable -t 3.3.stable
 ```
 
-Make sure the export template version uses dots, otherwise they will fail to install!
+Make sure the export template version uses dots, otherwise they will fail to install: https://github.com/godotengine/godot-build-scripts/issues/40.
 
 See also: https://github.com/godotengine/build-containers/issues/74.
