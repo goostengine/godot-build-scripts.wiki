@@ -53,4 +53,7 @@ The version should look like this:
 
 Make sure the export template version uses dots, otherwise they will fail to install: https://github.com/godotengine/godot-build-scripts/issues/40.
 
+1. Push local commit to remote ("Bump version to 1.0-stable" etc).
+2. Make a release and upload binaries. The tag name abides to semver version of Godot, with the exception that the release must encode Godot version as metadata, like `1.0-stable+3.3.2`
+
 See also: https://github.com/godotengine/build-containers/issues/74.
