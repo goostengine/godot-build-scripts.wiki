@@ -62,7 +62,7 @@ Make sure the export template version uses dots, otherwise they will fail to ins
    - See example: https://github.com/goostengine/goost-docs/commit/a18aa2a833aeeb647572a101ac67376b25e3d34f.
 4. Update links on website https://github.com/goostengine/goostengine.github.io
    - See for instance https://github.com/goostengine/goostengine.github.io/commit/7c7598c866cfc1838f1958a3cfd204688b7d08ab.
-4. Checkout back to the latest development branch (`gd3`/`gd4` etc).
-4. Push a new commit such as "Bump version to 1.1-beta" to initiate new development iteration.
+5. Checkout back to the latest development branch (`gd3`/`gd4` etc).
+6. Push a new commit such as "Bump version to 1.1-beta" to initiate new development iteration.
 
 See also: https://github.com/godotengine/build-containers/issues/74.
