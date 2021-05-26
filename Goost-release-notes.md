@@ -58,6 +58,10 @@ Make sure the export template version uses dots, otherwise they will fail to ins
 1. Push local commit to remote ("Bump version to 1.0-stable" etc).
 2. Make a release and upload binaries. The tag name abides to semver version of Godot, with the exception that the release must encode Godot version as metadata, like `1.0-stable+3.3.2`
 3. Make a new `<major>.<minor>-gd3` branch if it's a minor update according to semver.
+   - Same for documentation repository: https://github.com/goostengine/goost-docs
+   - See example: https://github.com/goostengine/goost-docs/commit/a18aa2a833aeeb647572a101ac67376b25e3d34f.
+4. Update links on website https://github.com/goostengine/goostengine.github.io
+   - See for instance https://github.com/goostengine/goostengine.github.io/commit/7c7598c866cfc1838f1958a3cfd204688b7d08ab.
 4. Checkout back to the latest development branch (`gd3`/`gd4` etc).
 4. Push a new commit such as "Bump version to 1.1-beta" to initiate new development iteration.
 
