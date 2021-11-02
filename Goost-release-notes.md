@@ -11,7 +11,8 @@ The following are some important (internal) release notes used to build customiz
    - Update `CHANGELOG.md` when necessary.
 4. Checkout Godot version `cd git`, `git checkout <version-stable>`.
    - **Note**: The script in Goost does not validate which Godot version is built (was broken/not intuitive, so removed).
-5. Open `godot-build-scripts` in dedicated terminal and proceed to `build.sh` instructions below.
+5. Configure `config.sh`. Use `BUILD_NAME=goost.custom_build` if making unofficial Goost build, or `BUILD_NAME=goost.official`.
+6. Open `godot-build-scripts` in dedicated terminal and proceed to `build.sh` instructions below.
 
 ## `build.sh`
 
