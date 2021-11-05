@@ -5,9 +5,10 @@ The following are some important (internal) release notes used to build customiz
 ## Before `build.sh`
 
 1. Clone Goost under `custom_modules` directory, or update with `git pull` etc.
+   - Update submodules if using `git pull`!
 2. Run `git clean -fdx`, in case you have already built the extension before.
 3. Make temporary local commit, such as: "Bump version to 1.0-stable".
-   - Update `goost_version.py`.
+   - Update version `goost.py`.
    - Update `CHANGELOG.md` when necessary.
 4. Checkout Godot version `cd git`, `git checkout <version-stable>`.
    - **Note**: The script in Goost does not validate which Godot version is built (was broken/not intuitive, so removed).
