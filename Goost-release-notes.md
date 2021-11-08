@@ -1,6 +1,6 @@
 The following are some important (internal) release notes used to build customized Godot builds with [Goost](https://github.com/goostengine/goost) extension.
 
-**Current workstation**: Fedora 34.
+The below applies to Fedora 34. Also tested under WSL2 Ubuntu.
 
 ## Before `build.sh`
 
@@ -17,7 +17,7 @@ The following are some important (internal) release notes used to build customiz
 
 ## `build.sh`
 
-Disable security-enhanced Linux features, otherwise may crash podman:
+**Fedora/SELinux:** Disable security-enhanced Linux features, otherwise may crash podman:
 ```sh
 sudo setenforce 0
 ```
@@ -29,7 +29,8 @@ If building on laptop, make sure to disable sleep/suspend/hibernation for long-r
 sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
 sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target
 ```
-Do make sure that wine is properly configured, both while building containers and using build scripts, otherwise Windows mono builds may silently fail:
+
+Do make sure that wine is properly configured, both while building containers and using build scripts, otherwise Windows mono builds may silently fail (TODO: not sure if needed since Godot 3.x):
 ```sh
 sudo systemctl stop systemd-binfmt
 sudo bash -c 'echo ":windows:M::MZ::/usr/bin/wine:" > /proc/sys/fs/binfmt_misc/register'
