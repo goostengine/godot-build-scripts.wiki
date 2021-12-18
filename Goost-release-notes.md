@@ -6,7 +6,7 @@ The below applies to Fedora 34. Also tested under WSL2 Ubuntu.
 
 1. Clone Goost under `custom_modules` directory, or update with `git pull` etc.
    - Update submodules if using `git pull`!
-2. Run `git clean -fdx`, in case you have already built the extension before.
+   - May need to run `git clean -fdx`, in case you have already built the extension before.
 3. Make temporary local commit, such as: "Bump version to 1.0-stable".
    - Update version `goost.py`.
    - Update `CHANGELOG.md` when necessary.
