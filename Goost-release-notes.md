@@ -46,7 +46,7 @@ Finally, run:
 
 For instance:
 ```
-./build.sh -v 3.4-stable
+./build.sh -v 3.4-stable -b classical
 ```
 
 May consider a new builder https://github.com/godotengine/godot-build-scripts/pull/31, but not recommended due to Python issues with long-running scripts.
@@ -56,7 +56,7 @@ May consider a new builder https://github.com/godotengine/godot-build-scripts/pu
 The version should look like this:
 
 ```sh
-./build-release.sh -v 3.4-stable.goost_v1.0-stable -t 3.4.stable
+./build-release.sh -v 3.4-stable.goost_v1.0-stable -t 3.4.stable -b classical
 ```
 
 Make sure the export template version uses dots, otherwise they will fail to install: https://github.com/godotengine/godot-build-scripts/issues/40.
