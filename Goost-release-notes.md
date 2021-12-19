@@ -9,7 +9,8 @@ The below applies to Fedora 34. Also tested under WSL2 Ubuntu.
    - May need to run `git clean -fdx`, in case you have already built the extension before.
 3. Make temporary local commit, such as: "Bump version to 1.0-stable".
    - Update version `goost.py`.
-   - Update `CHANGELOG.md` when necessary.
+   - Update `CHANGELOG.md` when necessary
+   - Example: https://github.com/goostengine/goost/commit/93c71baabe24d810692ac743517db2e38eb5efcb
 4. Checkout Godot version `cd git`, `git checkout <version-stable>`.
    - **Note**: The script in Goost does not validate which Godot version is built (was broken/not intuitive, so removed).
 5. Configure `config.sh`. Use `BUILD_NAME=goost.custom_build` if making unofficial Goost build, or `BUILD_NAME=goost.official`.
