@@ -7,10 +7,9 @@ The below applies to Fedora 34. Also tested under WSL2 Ubuntu.
 1. Clone Goost under `custom_modules` directory, or update with `git pull` etc.
    - Update submodules if using `git pull`!
    - May need to run `git clean -fdx`, in case you have already built the extension before.
-3. Make temporary local commit, such as: "Bump version to 1.0-stable".
+3. [Make temporary local commit, such as: "Bump version to 1.0-stable"](https://github.com/goostengine/goost/commit/93c71baabe24d810692ac743517db2e38eb5efcb).
    - Update version `goost.py`.
    - Update `CHANGELOG.md` when necessary
-   - Example: https://github.com/goostengine/goost/commit/93c71baabe24d810692ac743517db2e38eb5efcb
 4. Checkout Godot version `cd git`, `git checkout <version-stable>`.
    - **Note**: The script in Goost does not validate which Godot version is built (was broken/not intuitive, so removed).
 5. Configure `config.sh`. Use `BUILD_NAME=goost.custom_build` if making unofficial Goost build, or `BUILD_NAME=goost.official`.
@@ -60,18 +59,17 @@ The version should look like this:
 ./build-release.sh -v 3.4-stable.goost_v1.0-stable -t 3.4.stable -b classical
 ```
 
-Make sure the export template version uses dots, otherwise they will fail to install: https://github.com/godotengine/godot-build-scripts/issues/40.
+Make sure the export template version uses dots, otherwise they will fail to install.
 
 ## After `build_release.sh`
 
 1. Push local commit to remote ("Bump version to 1.0-stable" etc).
-2. Make a release and upload binaries. The tag name abides to [SemVer in Godot](https://docs.godotengine.org/en/stable/about/release_policy.html#godot-versioning), with the exception that the release must encode Godot version as metadata, like `1.0-stable+3.3.2`
-3. Make a new `<major>.<minor>-gd3` branch if it's a minor update according to semver.
-   - Same for documentation repository: https://github.com/goostengine/goost-docs
-   - See example: https://github.com/goostengine/goost-docs/commit/a18aa2a833aeeb647572a101ac67376b25e3d34f.
-4. Update links on website https://github.com/goostengine/goostengine.github.io
-   - See for instance https://github.com/goostengine/goostengine.github.io/commit/7c7598c866cfc1838f1958a3cfd204688b7d08ab.
+2. Make a release and upload binaries:
+    - The tag name abides to [SemVer in Godot](https://docs.godotengine.org/en/stable/about/release_policy.html#godot-versioning), with the exception that the release must encode Godot version as metadata, like `1.0-stable+3.3.2`
+3. [Make a new `<major>.<minor>-gd3` branch](https://github.com/goostengine/goost-docs/commit/a18aa2a833aeeb647572a101ac67376b25e3d34f) if it's a minor update according to SemVer.
+   - Do the same for [documentation repository](https://github.com/goostengine/goost-docs)
+4. [Update links](https://github.com/goostengine/goostengine.github.io/commit/7c7598c866cfc1838f1958a3cfd204688b7d08ab) on the Goost official [website](https://github.com/goostengine/goostengine.github.io).
 5. Checkout back to the latest development branch (`gd3`/`gd4` etc).
 6. Push a new commit such as "Bump version to 1.1-beta" to initiate new development iteration.
 
-See also: https://github.com/godotengine/build-containers/issues/74.
+For troubleshooting, see also: https://github.com/godotengine/build-containers/issues/74.
